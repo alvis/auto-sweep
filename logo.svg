@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">Auto-sweep, a smiling broom with a Git branch for a handle</title>
+  <g stroke="#132442" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <!-- The fork and the handle share one continuous stroke. -->
+    <path d="M147 136 210 39M174 95C191 70 212 107 229 81" fill="none" stroke-width="25"/>
+    <path d="M147 136 210 39M174 95C191 70 212 107 229 81" fill="none" stroke="#26c7b2" stroke-width="10"/>
+    <g fill="#51e3c4">
+      <circle cx="210" cy="35" r="19"/>
+      <circle cx="230" cy="80" r="15"/>
+    </g>
+    <g fill="#132442" stroke="none">
+      <circle cx="210" cy="35" r="7"/>
+      <circle cx="230" cy="80" r="5"/>
+    </g>
+    <!-- Swept bristles -->
+    <path fill="#ffad39" d="M95 117Q78 174 19 184Q32 201 62 207L49 213Q73 228 108 226L99 234Q144 244 177 222Q196 199 180 154Z"/>
+    <path fill="#ffdb69" stroke="none" d="M95 130Q80 174 27 186Q40 198 66 203Q89 196 103 177Q98 194 71 211L60 213Q89 226 114 219Q133 206 141 182Q141 211 111 232Q130 234 150 229Q171 209 169 168Z"/>
+    <path fill="none" d="M62 207Q83 201 95 188M108 226Q127 215 134 199M150 232Q166 216 167 200" stroke-width="6"/>
+    <!-- Ferrule -->
+    <path fill="#10998f" d="M83 123 104 89Q117 69 139 79L181 101Q199 110 194 131L185 169Q182 182 166 178Q121 167 84 140Q77 134 83 123Z"/>
+    <path fill="#53e5c3" stroke="none" d="M88 123 108 90Q119 75 137 83L179 105Q190 111 190 121L181 153Q179 162 167 160Q130 153 88 123Z"/>
+    <path fill="none" stroke="#b0ffe4" stroke-width="6" d="M110 103Q118 85 132 90"/>
+    <g transform="rotate(23 137 126)" stroke="none">
+      <g fill="#132442">
+        <rect x="110" y="112" width="13" height="23" rx="6.5"/>
+        <rect x="150" y="112" width="13" height="23" rx="6.5"/>
+      </g>
+      <path d="M130 132Q137 141 144 132" stroke="#132442" stroke-width="5" fill="none"/>
+      <path stroke="#fff" stroke-width="4" d="M115 118v1m40-1v1"/>
+    </g>
+    <path fill="#ffda65" d="M66 40Q69 66 92 71Q69 75 65 101Q61 76 38 71Q60 66 66 40Z" stroke-width="6"/>
+    <path fill="#38cebb" stroke="none" d="M112 17Q114 32 127 35Q114 38 112 53Q109 38 96 35Q109 32 112 17Z"/>
+    <path fill="none" stroke="#1ab6a3" stroke-width="7" d="M18 140H48M37 123H61M206 191H231M207 209H218"/>
+  </g>
+</svg>

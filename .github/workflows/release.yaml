@@ -1,0 +1,31 @@
+name: Release
+
+# publishes the GitHub release a maintainer publishes on a v* tag, through presetter's release workflow: a prerelease
+# gets its tarball attached, a full release goes to npm with provenance; both get their note rewritten from the changelog
+# NOTE: npm trusted publishing checks this calling workflow's file name, so keep it release.yaml
+# NOTE: no `push: tags`, as publishing a release on a new tag fires that too and would publish twice
+on:
+  release:
+    types: [published]
+  # reruns the publish of a release already published, e.g. after a partial npm publish; work already done is skipped
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: v* tag of a published GitHub release to publish again
+        type: string
+        required: true
+
+jobs:
+  release:
+    permissions:
+      # upload the tarball, rewrite the release note and prune prereleases
+      contents: write
+      # npm trusted publishing and provenance
+      id-token: write
+    uses: alvis/presetter/.github/workflows/release.yaml@v10.1.0
+    with:
+      # empty on a release event, which then takes the event's own release
+      tag: ${{ inputs.tag }}
+    secrets:
+      # trusted publishing goes first; the token covers only what it cannot do, such as a package's first version
+      NPM_AUTH_TOKEN: ${{ secrets.NPM_AUTH_TOKEN }}

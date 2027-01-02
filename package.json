@@ -1,0 +1,60 @@
+{
+  "name": "auto-sweep",
+  "version": "0.0.0",
+  "description": "Clean up finished Git worktrees and jj workspaces using GitHub pull request events",
+  "homepage": "https://github.com/alvis/auto-sweep#readme",
+  "bugs": {
+    "url": "https://github.com/alvis/auto-sweep/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alvis/auto-sweep.git"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Alvis HT Tang",
+    "email": "alvis@hilbert.space"
+  },
+  "type": "module",
+  "imports": {
+    "#*": "./src/*.ts"
+  },
+  "scripts": {
+    "build": "run build",
+    "lint": "run lint --",
+    "prepare": "run prepare",
+    "release:pr": "run release:pr --",
+    "test": "run test --",
+    "test:coverage": "run test:coverage --",
+    "test:e2e": "run test:e2e --",
+    "test:int": "run test:int --",
+    "typecheck": "run typecheck"
+  },
+  "devDependencies": {
+    "@presetter/preset-esm": "^10.1.0",
+    "@presetter/preset-react": "^10.1.0",
+    "@presetter/preset-strict": "^10.1.0",
+    "@types/node": "^24.0.0",
+    "@vitest/coverage-v8": "^5.1.0",
+    "presetter": "^10.1.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.0"
+  },
+  "packageManager": "pnpm@12.11.0",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "^24.0.0",
+      "onFail": "download"
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "imports": {
+      "#*": "./lib/*.js"
+    }
+  }
+}

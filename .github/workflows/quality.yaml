@@ -1,0 +1,54 @@
+name: Quality
+
+# type check, unit tests, integration tests and lint through presetter's quality action, on every OS family the package
+# supports; pull requests run only the tests related to their changes, every other event runs them all
+# NOTE: the action runs in a job of its own rather than through presetter's reusable workflow, which takes no extra
+# steps, as GitHub's runners lack the jj that the tests drive
+# NOTE: no Node.js matrix, as pnpm runs every script on the version devEngines pins, whichever one the job sets up
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review]
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      # NOTE: the quality action reads this input by its name
+      end-to-end-test:
+        description: also run the end-to-end tests
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  # the conflict gate reads pull requests
+  pull-requests: read
+
+jobs:
+  quality:
+    name: Verify (${{ matrix.os }})
+    # skip drafts; ready_for_review runs the gate when a draft is promoted
+    if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    # a newer run of a pull request cancels the older one; every other run has a group of its own
+    concurrency:
+      group: quality-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}-${{ matrix.os }}
+      cancel-in-progress: true
+    steps:
+      - name: Jujutsu Installation
+        uses: taiki-e/install-action@v2
+        with:
+          tool: jj-cli@0.48.0
+      - name: Quality
+        uses: alvis/presetter/.github/actions/quality@v10.1.0
+        with:
+          integration-test-script: test:int
+          # only on request: a manual dispatch that asks for them, or a pull request labelled e2e
+          # NOTE: they stand in for gh with a shell script, which Windows cannot run
+          end-to-end-test-script: ${{ runner.os != 'Windows' && 'test:e2e' || '' }}
+          end-to-end-test-label: e2e
+          # the gh CLI reads public repositories with the job's own read-only token
+          test-env: GH_TOKEN=${{ github.token }}
