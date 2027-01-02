@@ -20,9 +20,14 @@
     "#cli/components/*": "./src/cli/components/*.tsx",
     "#*": "./src/*.ts"
   },
+  "bin": {
+    "auto-sweep": "./bin/cli.mjs"
+  },
   "scripts": {
     "build": "run build",
     "lint": "run lint --",
+    "local": "sh -c '[ \"${1-}\" != -- ] || shift\n  d=$(mktemp -d) || exit\n  trap \"rm -rf \\\"$d\\\"\" EXIT; trap \"exit 130\" INT; trap \"exit 143\" TERM\n  pnpm -s run build >&2 &&\n  pnpm pack --out \"$d/auto-sweep.tgz\" >&2 &&\n  npm install --prefix \"$d\" --no-audit --no-fund --package-lock=false \"$d/auto-sweep.tgz\" >&2 &&\n  \"$d/node_modules/.bin/auto-sweep\" \"$@\"' sh",
+    "postbuild": "chmod +x bin/cli.mjs",
     "prepare": "run prepare",
     "release:pr": "run release:pr --",
     "test": "run test --",
@@ -32,6 +37,7 @@
     "typecheck": "run typecheck"
   },
   "dependencies": {
+    "@stricli/core": "^1.3.0",
     "ink": "^8.0.0",
     "react": "^19.3.1"
   },
