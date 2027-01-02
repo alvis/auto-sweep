@@ -17,6 +17,7 @@
   },
   "type": "module",
   "imports": {
+    "#cli/components/*": "./src/cli/components/*.tsx",
     "#*": "./src/*.ts"
   },
   "scripts": {
@@ -30,12 +31,18 @@
     "test:int": "run test:int --",
     "typecheck": "run typecheck"
   },
+  "dependencies": {
+    "ink": "^8.0.0",
+    "react": "^19.3.1"
+  },
   "devDependencies": {
     "@presetter/preset-esm": "^10.1.0",
     "@presetter/preset-react": "^10.1.0",
     "@presetter/preset-strict": "^10.1.0",
     "@types/node": "^24.0.0",
+    "@types/react": "^19.3.4",
     "@vitest/coverage-v8": "^5.1.0",
+    "ink-testing-library": "^4.0.0",
     "presetter": "^10.1.0",
     "typescript": "^5.9.3",
     "vitest": "^5.1.0"
